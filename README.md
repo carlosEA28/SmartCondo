@@ -1,43 +1,43 @@
 # SmartCondo
 
-Sistema para administrar condomínios. Faz tudo em um lugar: pagamentos, reservas, visitantes e comunicados.
+A system for managing condominiums. Handle everything in one place: payments, reservations, visitors, and announcements.
 
-## O que faz
+## Features
 
-- Dashboard com tudo do condomínio
-- Cadastro de moradores
-- Lembrete de pagamento por e-mail e SMS (7 dias antes)
-- Aviso quando não paga (1 dia depois)
-- Reserva de áreas comuns (churrasqueira, salão, etc.)
-- Cadastro de visitantes
-- Controle de entrada e saída na portaria
-- Comunicados do síndico
-- Histórico de pagamentos e reservas
+- Dashboard with an overview of the condominium
+- Resident registration
+- Payment reminders by email and SMS (7 days in advance)
+- Overdue payment notifications (1 day after the due date)
+- Reservations for common areas (barbecue area, event room, etc.)
+- Visitor registration
+- Gate entry and exit tracking
+- Announcements from the building manager
+- Payment and reservation history
 
-## Tecnologias
+## Technologies
 
-- PostgreSQL 16 (banco de dados)
-- Docker Compose (para rodar o banco)
+- PostgreSQL 16 (database)
+- Docker Compose (to run the database)
 
-## Como rodar
+## Getting Started
 
-1. Suba o banco de dados:
+1. Start the database:
 ```bash
 docker compose up -d
 ```
 
-2. Acesse o PostgreSQL com:
+2. Connect to PostgreSQL using:
    - Host: `localhost:5432`
    - User: `postgres`
    - Password: `postgres`
    - Database: `smartcondo`
 
-3. Crie o primeiro usuário admin rodando o SQL abaixo no banco:
+3. Create the first admin user by running the following SQL in the database:
 ```sql
 INSERT INTO "Usuario" (id, nome, email, senha, telefone, status, tipo)
 VALUES (
   gen_random_uuid(),
-  'Administrador',
+  'Administrator',
   'admin@smartcondo.com',
   'senha123',
   '(11) 99999-9999',
@@ -46,9 +46,9 @@ VALUES (
 );
 ```
 
-4. Use o email `admin@smartcondo.com` e senha `senha123` para entrar no sistema.
+4. Sign in to the system with email `admin@smartcondo.com` and password `senha123`.
 
-## Estrutura
+## Project Structure
 
 ```
 smartCondo/
@@ -67,45 +67,45 @@ smartCondo/
 └── README.md
 ```
 
-## Banco de Dados
+## Database
 
-O banco tem 8 tabelas:
+The database has 8 tables:
 
-| Tabela | O que guarda |
+| Table | What it stores |
 |---|---|
-| `Apartamento` | Unidades (número e bloco) |
-| `Usuario` | Pessoas do sistema (morador, porteiro, síndico) |
-| `Pagamento` | Taxas do condomínio |
-| `AreaComum` | Lugares para reservar (salão, churrasqueira, etc.) |
-| `Reserva` | Quem reservou qual lugar e quando |
-| `Visitante` | Dados do visitante |
-| `Visita` | Registro de entrada/saída na portaria |
-| `Comunicado` | Avisos do síndico |
+| `Apartamento` | Units (number and building) |
+| `Usuario` | System users (resident, doorman, building manager) |
+| `Pagamento` | Condominium fees |
+| `AreaComum` | Areas available for reservation (event room, barbecue area, etc.) |
+| `Reserva` | Who reserved which area and when |
+| `Visitante` | Visitor details |
+| `Visita` | Gate entry and exit records |
+| `Comunicado` | Announcements from the building manager |
 
-## Diagramas
+## Diagrams
 
-### DER (Diagrama Entidade-Relacionamento)
+### ERD (Entity-Relationship Diagram)
 
-![DER](docs/DER.png)
+![ERD](docs/DER.png)
 
-### Caso de Uso
+### Use Case
 
-![Caso de Uso](docs/caso-de-uso.png)
+![Use Case](docs/caso-de-uso.png)
 
-### Diagrama de Classes
+### Class Diagram
 
-![Diagrama de Classes](docs/classe.png)
+![Class Diagram](docs/classe.png)
 
-### Diagrama de Atividades — Reserva
+### Activity Diagram — Reservation
 
-![Atividade Reserva](docs/diagrama-atividade.png)
+![Reservation Activity](docs/diagrama-atividade.png)
 
-### Diagrama de Atividades — Cadastro de Visitante
+### Activity Diagram — Visitor Registration
 
-![Atividade Visitante](docs/diagram-atividade-cadastro-visitante.png)
+![Visitor Registration Activity](docs/diagram-atividade-cadastro-visitante.png)
 
-## Documentação
+## Documentation
 
-- [Introdução](docs/01-Introducao.md) — O que é o projeto
-- [Requisitos](docs/02-Requisitos.md) — O que o sistema precisa fazer
-- [Requisitos originais](docs/requisitos.md) — Lista inicial dos requisitos
+- [Introduction](docs/01-Introducao.md) — What the project is
+- [Requirements](docs/02-Requisitos.md) — What the system needs to do
+- [Original requirements](docs/requisitos.md) — Initial list of requirements
